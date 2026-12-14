@@ -93,7 +93,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "OpenAPI-Generator/b59d5a8be2d6a9584b32d696a452765db5b9d9dc27b8e3dae95843eb29436da3/go",
+		UserAgent:        "OpenAPI-Generator/ad58d7326a8ad4795362ed428a37be9de86a439c8bd6e95a748953e624e95894/go",
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
