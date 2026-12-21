@@ -289,6 +289,7 @@ type ContentPackagesAPIContentNpmPackagesListRequest struct {
 	repositoryVersion *string
 	repositoryVersionAdded *string
 	repositoryVersionRemoved *string
+	version *string
 	fields *[]string
 	excludeFields *[]string
 }
@@ -328,7 +329,7 @@ func (r ContentPackagesAPIContentNpmPackagesListRequest) Offset(offset int32) Co
 	return r
 }
 
-// Ordering* &#x60;pulp_id&#x60; - Pulp id* &#x60;-pulp_id&#x60; - Pulp id (descending)* &#x60;pulp_created&#x60; - Pulp created* &#x60;-pulp_created&#x60; - Pulp created (descending)* &#x60;pulp_last_updated&#x60; - Pulp last updated* &#x60;-pulp_last_updated&#x60; - Pulp last updated (descending)* &#x60;pulp_type&#x60; - Pulp type* &#x60;-pulp_type&#x60; - Pulp type (descending)* &#x60;upstream_id&#x60; - Upstream id* &#x60;-upstream_id&#x60; - Upstream id (descending)* &#x60;pulp_labels&#x60; - Pulp labels* &#x60;-pulp_labels&#x60; - Pulp labels (descending)* &#x60;timestamp_of_interest&#x60; - Timestamp of interest* &#x60;-timestamp_of_interest&#x60; - Timestamp of interest (descending)* &#x60;name&#x60; - Name* &#x60;-name&#x60; - Name (descending)* &#x60;version&#x60; - Version* &#x60;-version&#x60; - Version (descending)* &#x60;pk&#x60; - Pk* &#x60;-pk&#x60; - Pk (descending)
+// Ordering* &#x60;pulp_id&#x60; - Pulp id* &#x60;-pulp_id&#x60; - Pulp id (descending)* &#x60;pulp_created&#x60; - Pulp created* &#x60;-pulp_created&#x60; - Pulp created (descending)* &#x60;pulp_last_updated&#x60; - Pulp last updated* &#x60;-pulp_last_updated&#x60; - Pulp last updated (descending)* &#x60;pulp_type&#x60; - Pulp type* &#x60;-pulp_type&#x60; - Pulp type (descending)* &#x60;upstream_id&#x60; - Upstream id* &#x60;-upstream_id&#x60; - Upstream id (descending)* &#x60;pulp_labels&#x60; - Pulp labels* &#x60;-pulp_labels&#x60; - Pulp labels (descending)* &#x60;timestamp_of_interest&#x60; - Timestamp of interest* &#x60;-timestamp_of_interest&#x60; - Timestamp of interest (descending)* &#x60;name&#x60; - Name* &#x60;-name&#x60; - Name (descending)* &#x60;version&#x60; - Version* &#x60;-version&#x60; - Version (descending)* &#x60;manifest&#x60; - Manifest* &#x60;-manifest&#x60; - Manifest (descending)* &#x60;integrity&#x60; - Integrity* &#x60;-integrity&#x60; - Integrity (descending)* &#x60;shasum&#x60; - Shasum* &#x60;-shasum&#x60; - Shasum (descending)* &#x60;pk&#x60; - Pk* &#x60;-pk&#x60; - Pk (descending)
 func (r ContentPackagesAPIContentNpmPackagesListRequest) Ordering(ordering []string) ContentPackagesAPIContentNpmPackagesListRequest {
 	r.ordering = &ordering
 	return r
@@ -387,6 +388,12 @@ func (r ContentPackagesAPIContentNpmPackagesListRequest) RepositoryVersionAdded(
 
 func (r ContentPackagesAPIContentNpmPackagesListRequest) RepositoryVersionRemoved(repositoryVersionRemoved string) ContentPackagesAPIContentNpmPackagesListRequest {
 	r.repositoryVersionRemoved = &repositoryVersionRemoved
+	return r
+}
+
+// Filter results where version matches value
+func (r ContentPackagesAPIContentNpmPackagesListRequest) Version(version string) ContentPackagesAPIContentNpmPackagesListRequest {
+	r.version = &version
 	return r
 }
 
@@ -493,6 +500,9 @@ func (a *ContentPackagesAPIService) ContentNpmPackagesListExecute(r ContentPacka
 	}
 	if r.repositoryVersionRemoved != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "repository_version_removed", r.repositoryVersionRemoved, "form", "")
+	}
+	if r.version != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "version", r.version, "form", "")
 	}
 	if r.fields != nil {
 		t := *r.fields
